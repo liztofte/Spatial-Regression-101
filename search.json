@@ -1,0 +1,882 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Spatial Regression 101",
+    "section": "",
+    "text": "Introduction to Spatial Regression\n\n\n\nMoran’s I Example\n\n\nExample of Moran’s I from Blas M. Benito University of Alicante (Spain) 2021-09-09 https://blasbenito.github.io/spatialRF_talk/talk.html#1\nThis is a Quarto book.\nTo learn more about Quarto books visit https://quarto.org/docs/books.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html",
+    "href": "Simple-Linear_regression.html",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "",
+    "text": "2.1 Simple Linear Regression\nBefore diving into spatial regression, it is important to understand what regression is. The simplest regression model is called simple linear regression (SLR).\nSimple linear regression is a statistical method that models the relationship between an independent variable (x) and a dependent variable (y) by fitting a straight line (line of best fit) to observed data.\nIn other words, SLR helps answer the question:\nExample of linear regression from (https://sixsigmadsi.com/glossary/simple-linear-regression/)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#simple-linear-regression",
+    "href": "Simple-Linear_regression.html#simple-linear-regression",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "",
+    "text": "How does y change as x changes?\n\n\n\n\nLinear Regression",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#logic",
+    "href": "Simple-Linear_regression.html#logic",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "2.2 Logic",
+    "text": "2.2 Logic\nImagine you are trying to predict the cost of a house based on its size (square footage). If more square footage generally leads to higher housing costs, we can represent that relationship with a straight line.\nSLR finds the line that best represents this trend in the data.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#slr-formula",
+    "href": "Simple-Linear_regression.html#slr-formula",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "2.3 SLR Formula",
+    "text": "2.3 SLR Formula\nThe equation for a simple linear regression model is:\n\\[\ny = a + bx + \\varepsilon\n\\] where:\n\ny = dependent variable (response)\n\nx = independent variable (predictor)\n\na = intercept (value of (y) when (x = 0))\n\nb = slope (change in (y) per unit change in (x))\n\nepsilon = error term (difference between observed and predicted values)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#what-does-the-slope-mean",
+    "href": "Simple-Linear_regression.html#what-does-the-slope-mean",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "2.4 What does the slope mean?",
+    "text": "2.4 What does the slope mean?\nThe slope (b) tells us how strongly (x) influences (y):\n\nIf (b &gt; 0): positive relationship\nIf (b &lt; 0): negative relationship\nIf (b = 0): no relationship",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#example",
+    "href": "Simple-Linear_regression.html#example",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "2.5 Example",
+    "text": "2.5 Example\nLet’s create a simple dataset:\nimport numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"x\": [1, 2, 3, 4, 5],\n    \"y\": [2, 4, 5, 4, 5]\n})\n\ndf\n\n2.5.1 Visualizing the Data\nBefore fitting a regression model, it is important to visualize the relationship between variables.\nLet’s create a simple dataset:\nimport matplotlib.pyplot as plt\n\nplt.scatter(df[\"x\"], df[\"y\"])\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"Scatter plot of x vs y\")\nplt.show()\n\n\n2.5.2 Fitting a Simple Linear Regression Model\nWe can use scikit-learn to fit a regression model.\nfrom sklearn.linear_model import LinearRegression\n\nX = df[\"x\"].values.reshape(-1, 1)\ny = df[\"y\"].values\n\nmodel = LinearRegression()\nmodel.fit(X, y)\n\nintercept = model.intercept_\nslope = model.coef_[0]\n\nprint(\"Intercept (a):\", intercept)\nprint(\"Slope (b):\", slope)\n\n\n2.5.3 Plotting the Regression Line\ny_pred = model.predict(X)\n\nplt.scatter(df[\"x\"], df[\"y\"], label=\"Observed data\")\nplt.plot(df[\"x\"], y_pred, color=\"red\", label=\"Regression line\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.legend()\nplt.show()\n\n\n2.5.4 Residuals\n\\[\nresidual = y_{observed} - y_{predicted}\n\\]\ndf[\"y_pred\"] = y_pred\ndf[\"residuals\"] = df[\"y\"] - df[\"y_pred\"]\n\ndf\n\n\n2.5.5 Visualizing Residuals\nplt.scatter(df[\"x\"], df[\"residuals\"])\nplt.axhline(0)\nplt.xlabel(\"x\")\nplt.ylabel(\"Residuals\")\nplt.title(\"Residual Plot\")\nplt.show()\n\n\n2.5.6 Why Residuals Matter\n\nLarge residuals indicate poor predictions\n\nPatterns in residuals suggest the relationship may not be linear\n\nA good model will have residuals randomly scattered around zero",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#key-assumptions-of-slr",
+    "href": "Simple-Linear_regression.html#key-assumptions-of-slr",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "2.6 Key Assumptions of SLR",
+    "text": "2.6 Key Assumptions of SLR\n\nLinearity\n\nIndependence of errors\n\nConstant variance of errors (homoscedasticity)\n\nNormally distributed errors",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Simple-Linear_regression.html#summary",
+    "href": "Simple-Linear_regression.html#summary",
+    "title": "2  Simple Linear Regression (SLR)",
+    "section": "2.7 Summary",
+    "text": "2.7 Summary\n\nSLR models the relationship between one predictor and one response\n\nIt fits a straight line using (y = a + bx)\n\nResiduals help evaluate model performance",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Simple Linear Regression (SLR)</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html",
+    "href": "Logistic-Regression.html",
+    "title": "3  Logistic Regression",
+    "section": "",
+    "text": "3.1 Logistic Regression\nNow that we understand simple linear regression, we can move to a slightly different type of model called logistic regression.\nLogistic regression is used when the dependent variable (y) is categorical, most often binary (e.g., 0 or 1, yes or no, true or false).\nInstead of predicting a continuous value, logistic regression predicts a probability.\nIn other words, it helps answer:\nExample of linear vs logistic regression from (https://www.analyticsvidhya.com/blog/2021/08/conceptual-understanding-of-logistic-regression-for-data-science-beginners/)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#logistic-regression",
+    "href": "Logistic-Regression.html#logistic-regression",
+    "title": "3  Logistic Regression",
+    "section": "",
+    "text": "What is the probability that an outcome belongs to a certain category?\n\n\n\n\nLogistic Regression",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#logic",
+    "href": "Logistic-Regression.html#logic",
+    "title": "3  Logistic Regression",
+    "section": "3.2 Logic",
+    "text": "3.2 Logic\nImagine you are trying to predict whether a student passes an exam based on how many hours they studied.\n\nOutput is not a number\nOutput is a category: pass (1) or fail (0)\n\nInstead of drawing a straight line, logistic regression fits an S-shaped curve that keeps predictions between 0 and 1.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#equation",
+    "href": "Logistic-Regression.html#equation",
+    "title": "3  Logistic Regression",
+    "section": "3.3 Equation",
+    "text": "3.3 Equation\nLogistic regression models the log-odds of the outcome:\n\\[\n\\log\\left(\\frac{p}{1 - p}\\right) = a + bx\n\\]\nwhere:\n\np = probability of outcome = 1\nlog (p/1-p) = log-odds (also called the logit)\na = intercept\nb = coefficient\nx = independent variable",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#from-log-odds-to-probability",
+    "href": "Logistic-Regression.html#from-log-odds-to-probability",
+    "title": "3  Logistic Regression",
+    "section": "3.4 From Log-Odds to Probability",
+    "text": "3.4 From Log-Odds to Probability\nThe log-odds can be converted back into a probability using the logistic (sigmoid) function:\n\\[\np(x) = \\frac{1}{1 + e^{-(a + bx)}}\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#example",
+    "href": "Logistic-Regression.html#example",
+    "title": "3  Logistic Regression",
+    "section": "3.5 Example",
+    "text": "3.5 Example\nLet’s create a simple dataset:\nimport numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"hours\": [1, 2, 3, 4, 5, 6],\n    \"pass\":  [0, 0, 0, 1, 1, 1]\n})\n\ndf",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#visualizing-the-data",
+    "href": "Logistic-Regression.html#visualizing-the-data",
+    "title": "3  Logistic Regression",
+    "section": "3.6 Visualizing the Data",
+    "text": "3.6 Visualizing the Data\nimport matplotlib.pyplot as plt\n\nplt.scatter(df[\"hours\"], df[\"pass\"])\nplt.xlabel(\"Study Hours\")\nplt.ylabel(\"Pass (0 = No, 1 = Yes)\")\nplt.title(\"Study Hours vs Passing\")\nplt.show()",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#fitting-a-logistic-regression-model",
+    "href": "Logistic-Regression.html#fitting-a-logistic-regression-model",
+    "title": "3  Logistic Regression",
+    "section": "3.7 Fitting a Logistic Regression Model",
+    "text": "3.7 Fitting a Logistic Regression Model\nfrom sklearn.linear_model import LogisticRegression\n\nX = df[\"hours\"].values.reshape(-1, 1)\ny = df[\"pass\"].values\n\nmodel = LogisticRegression()\nmodel.fit(X, y)\n\nintercept = model.intercept_[0]\ncoefficient = model.coef_[0][0]\n\nprint(\"Intercept (a):\", intercept)\nprint(\"Coefficient (b):\", coefficient)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#predicting-probabilities",
+    "href": "Logistic-Regression.html#predicting-probabilities",
+    "title": "3  Logistic Regression",
+    "section": "3.8 Predicting Probabilities",
+    "text": "3.8 Predicting Probabilities\nprobabilities = model.predict_proba(X)[:, 1]\n\ndf[\"probability\"] = probabilities\ndf",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#making-predictions",
+    "href": "Logistic-Regression.html#making-predictions",
+    "title": "3  Logistic Regression",
+    "section": "3.9 Making Predictions",
+    "text": "3.9 Making Predictions\npredictions = model.predict(X)\n\ndf[\"prediction\"] = predictions\ndf",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#visualizing-the-logistic-curve",
+    "href": "Logistic-Regression.html#visualizing-the-logistic-curve",
+    "title": "3  Logistic Regression",
+    "section": "3.10 Visualizing the Logistic Curve",
+    "text": "3.10 Visualizing the Logistic Curve\nx_range = np.linspace(df[\"hours\"].min(), df[\"hours\"].max(), 100).reshape(-1, 1)\ny_prob = model.predict_proba(x_range)[:, 1]\n\nplt.scatter(df[\"hours\"], df[\"pass\"], label=\"Observed data\")\nplt.plot(x_range, y_prob, color=\"red\", label=\"Logistic curve\")\nplt.xlabel(\"Study Hours\")\nplt.ylabel(\"Probability of Passing\")\nplt.legend()\nplt.show()",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#what-does-the-coefficient-mean",
+    "href": "Logistic-Regression.html#what-does-the-coefficient-mean",
+    "title": "3  Logistic Regression",
+    "section": "3.11 What does the coefficient mean?",
+    "text": "3.11 What does the coefficient mean?\nThe coefficient (b) tells us how (x) affects the log-odds of the outcome:\n\nIf (b &gt; 0): increasing (x) increases the log-odds (and probability) of outcome = 1\nIf (b &lt; 0): increasing (x) decreases the log-odds (and probability)\nIf (b = 0): no relationship",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#residuals",
+    "href": "Logistic-Regression.html#residuals",
+    "title": "3  Logistic Regression",
+    "section": "3.12 Residuals",
+    "text": "3.12 Residuals\nIn logistic regression, residuals are interpreted differently than in linear regression.\n\nWe compare observed values (0 or 1) with predicted probabilities",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#why-logistic-regression",
+    "href": "Logistic-Regression.html#why-logistic-regression",
+    "title": "3  Logistic Regression",
+    "section": "3.13 Why Logistic Regression?",
+    "text": "3.13 Why Logistic Regression?\n\nKeeps predictions between 0 and 1\nWorks well for classification problems\nEasy to interpret",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#key-assumptions-of-logistic-regression",
+    "href": "Logistic-Regression.html#key-assumptions-of-logistic-regression",
+    "title": "3  Logistic Regression",
+    "section": "3.14 Key Assumptions of Logistic Regression",
+    "text": "3.14 Key Assumptions of Logistic Regression\n\nIndependent observations\nLinear relationship between predictors and log-odds\nNo strong multicollinearity\nLarge sample size",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Logistic-Regression.html#summary",
+    "href": "Logistic-Regression.html#summary",
+    "title": "3  Logistic Regression",
+    "section": "3.15 Summary",
+    "text": "3.15 Summary\n\nLogistic regression is used for classification\nIt models log-odds using a linear equation\nProbabilities are obtained using the logistic function\nOutputs can be converted into categories\nCoefficients show how predictors affect the likelihood of an outcome",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Logistic Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Why-is-spatial-special.html",
+    "href": "Why-is-spatial-special.html",
+    "title": "4  Why is Spatial Data Special?",
+    "section": "",
+    "text": "4.1 Spatial Data\nSo far, we’ve looked at regression models without thinking much about where data comes from in space. But in many real-world problems, location has to be considered.\nThis is where spatial regression comes in.\nSpatial regression focuses on understanding the link between spatial patterns (what we observe in space) and underlying processes (what causes those patterns).\nMap of household income by county in the US 2013-2017. From the US Census Bureau (https://www.census.gov/library/visualizations/2018/comm/acs-5yr-income-all-counties.html)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Why is Spatial Data Special?</span>"
+    ]
+  },
+  {
+    "objectID": "Why-is-spatial-special.html#spatial-vs-non-spatial-thinking",
+    "href": "Why-is-spatial-special.html#spatial-vs-non-spatial-thinking",
+    "title": "4  Why is Spatial Data Special?",
+    "section": "4.2 Spatial vs Non-Spatial Thinking",
+    "text": "4.2 Spatial vs Non-Spatial Thinking\nData can be treated in two main ways:\n\n4.2.1 Explicit spatial data\nHere, location is the main focus of the analysis. Where things happen matters directly.\n\nExample: mapping flood risk, crime locations, etc.\n\n\n\n4.2.2 Implicit spatial data\nHere, location is not the main variable, but it still influences results.\n\nExample: income, education,etc.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Why is Spatial Data Special?</span>"
+    ]
+  },
+  {
+    "objectID": "Why-is-spatial-special.html#how-we-represent-space",
+    "href": "Why-is-spatial-special.html#how-we-represent-space",
+    "title": "4  Why is Spatial Data Special?",
+    "section": "4.3 How We Represent Space",
+    "text": "4.3 How We Represent Space\nWe represent spatial data in different ways depending on the problem:\n\n4.3.1 Point data\n\nRepresents a single location\nHas no area or shape\nExample: GPS locations, sampling sites\n\n\n\n4.3.2 Line data\n\nHas length but no area\nRepresents connections or movement\nExample: rivers, roads, shipping routes\n\nOften studied using ‘network theory’\n\n\n\n4.3.3 Polygon data\n\nRepresents areas with boundaries\nExample: countries, counties, watersheds\n\n\n\n4.3.4 Field data (continuous space)\n\nA value exists at every point in space\n\nThink heatmaps\nExample:\n\ntemperature fields\n\nelevation\n\natmospheric data",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Why is Spatial Data Special?</span>"
+    ]
+  },
+  {
+    "objectID": "Why-is-spatial-special.html#scale-matters",
+    "href": "Why-is-spatial-special.html#scale-matters",
+    "title": "4  Why is Spatial Data Special?",
+    "section": "4.4 Scale Matters",
+    "text": "4.4 Scale Matters\nOne of the most important ideas in spatial science is that results depend on the scale at which you measure them.\nThis leads to several key challenges.\n\n\n4.4.1 The Multiple Representation Problem\nThe same phenomenon can look very different depending on how it is represented:\n\nRaster vs vector data\nCoarse vs fine resolution\nAggregated vs detailed views\n\nThere is often no single “correct” scale—only different representations.\n\n\n\n4.4.2 Uncertain Boundaries\nSpatial features are often not clean or exact:\n\nCoastlines change with tides\nEcosystems blend gradually into each other\nPeople migrate\n\nSo boundaries can be:\n\nfuzzy\n\nporous\n\nmoving\n\ncontext-dependent\n\n\n\n\n4.4.3 The Locational Fallacy\nA common mistake is assuming everything has a fixed spatial location.\nBut not all processes are spatially anchored:\n\nMugging has a clear location\n\nFraud may not have a meaningful spatial point\n\n\n\n\n4.4.4 Fractals and the “Coastline Paradox”\nSome spatial features get more complex as you measure them more closely.\nA classic example is the coastline paradox:\n\nThe closer you zoom in, the longer the coastline becomes\n\nThis happens because you capture more detail at smaller scales\n\nThere is no single “true” length\n\nThis idea is linked to fractal geometry, where: complexity increases as scale decreases\n\n Image from (https://sketchplanations.com/the-coastline-paradox)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Why is Spatial Data Special?</span>"
+    ]
+  },
+  {
+    "objectID": "Why-is-spatial-special.html#why-this-matters",
+    "href": "Why-is-spatial-special.html#why-this-matters",
+    "title": "4  Why is Spatial Data Special?",
+    "section": "4.5 Why This Matters",
+    "text": "4.5 Why This Matters\nSpatial data is special because:\n\nLocation influences relationships between variables\n\nScale changes the results of analysis\n\nBoundaries are often not fixed or clean\n\nSome processes cannot be meaningfully localized\n\nPatterns often repeat across scales (fractals)\n\nIn order to identify/predict the relationship between variables that have a spatial component, you need to use different, spatial regression models…",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Why is Spatial Data Special?</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html",
+    "href": "spatial-weight-matrices.html",
+    "title": "5  Spatial Weight Matrices",
+    "section": "",
+    "text": "5.1 Spatial Weight Matrices\nWhen working with spatial data, one of the most important ideas is that nearby locations can influence each other.\nTo quantify this idea, we use something called a spatial weight matrix.\nA spatial weight matrix describes which locations are considered “neighbors” and how strongly they influence each other.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html#why-do-we-need-them",
+    "href": "spatial-weight-matrices.html#why-do-we-need-them",
+    "title": "5  Spatial Weight Matrices",
+    "section": "5.2 Why Do We Need Them?",
+    "text": "5.2 Why Do We Need Them?\nIn non-spatial statistics, we often assume observations are independent.\nBut in spatial data:\n\nnearby places tend to be similar\n\nprocesses spread through space (i.e. people, pollution, disease)\n\ndistance matters",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html#what-is-a-spatial-weight-matrix",
+    "href": "spatial-weight-matrices.html#what-is-a-spatial-weight-matrix",
+    "title": "5  Spatial Weight Matrices",
+    "section": "5.3 What Is a Spatial Weight Matrix?",
+    "text": "5.3 What Is a Spatial Weight Matrix?\nA spatial weight matrix is a grid (matrix) where:\n\nrows = locations\ncolumns = locations\nvalues = strength of connection between them\n\nIf two locations are neighbors:\n\nW=1\n\nIf they are not:\n\nW=0",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html#types-of-neighborhoods",
+    "href": "spatial-weight-matrices.html#types-of-neighborhoods",
+    "title": "5  Spatial Weight Matrices",
+    "section": "5.4 Types of Neighborhoods",
+    "text": "5.4 Types of Neighborhoods\nThere are many ways to define what “neighbor” means in space. Two of the most common are:\n\nRook\nQueen\n\n\n\n5.4.1 Rook connectivity\nRook neighbors are defined like a chess rook: Only shares edges (not corners)\nIn practice: A cell is a neighbor if it touches another cell up, down, left, or right.\n\n4-direction connectivity\n\nno diagonal connections\n\n\n\n\n5.4.2 Queen connectivity\nQueen neighbors are defined like a chess queen: Shares edges OR corners\nIn practice: A cell is a neighbor if it touches:\n\nup, down, left, right AND diagonals\n8-direction connectivity",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html#why-choice-matters",
+    "href": "spatial-weight-matrices.html#why-choice-matters",
+    "title": "5  Spatial Weight Matrices",
+    "section": "5.5 Why Choice Matters",
+    "text": "5.5 Why Choice Matters\nThe definition of neighbors directly affects results:\n\ncluster detection\n\nspatial autocorrelation (e.g. Moran’s I - see Autocorrelation chapter)\n\ndiffusion\n\nDifferent assumptions → different spatial patterns.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html#simple-example",
+    "href": "spatial-weight-matrices.html#simple-example",
+    "title": "5  Spatial Weight Matrices",
+    "section": "5.6 Simple Example",
+    "text": "5.6 Simple Example\nUsing Queen connectivity, this image below shows an example of a spatial weight matrix for a cluster of polygons. Anywhere there is a value of 1 in the matrix, that means the two polygons (row and column) are neighbors.\n\n\n\nSpatial Weight Matrix\n\n\nExample of Spatial Weight Matrix from Roy et al., 2022 (https://www.researchgate.net/publication/365844130_Evaluating_urban_environment_quality_UEQ_for_Class-I_Indian_city_An_integrated_RS-GIS_based_exploratory_spatial_analysis)",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-weight-matrices.html#summary",
+    "href": "spatial-weight-matrices.html#summary",
+    "title": "5  Spatial Weight Matrices",
+    "section": "5.7 Summary",
+    "text": "5.7 Summary\n\nSpatial weight matrices define spatial relationships between locations\nThey are essential for modeling spatial dependence\nRook contiguity:\n\n4 neighbors (edges only)\nstricter structure\n\nQueen contiguity:\n\n8 neighbors (edges + corners)\nmore flexible and common in natural systems\n\nThe choice of weights changes the outcome of spatial analysis",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Spatial Weight Matrices</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html",
+    "href": "spatial-autocorrelation.html",
+    "title": "6  Spatial Autocorrelation",
+    "section": "",
+    "text": "6.1 Spatial Autocorrelation\nIn spatial data, values are often not independent of location.\nInstead, nearby places tend to influence each other.\nThis is called spatial autocorrelation.\nIn simple terms, do nearby locations tend to have similar values, or different values?",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#positive-vs-negative-spatial-autocorrelation",
+    "href": "spatial-autocorrelation.html#positive-vs-negative-spatial-autocorrelation",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.2 Positive vs Negative Spatial Autocorrelation",
+    "text": "6.2 Positive vs Negative Spatial Autocorrelation\nSpatial autocorrelation can take a few main forms:\n\nPositive\nNegative\nRandom\n\n Example of Autocorrelation types from PSU Geog560 Lecture by Helen Greatrex.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#positive-spatial-autocorrelation",
+    "href": "spatial-autocorrelation.html#positive-spatial-autocorrelation",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.3 Positive Spatial Autocorrelation",
+    "text": "6.3 Positive Spatial Autocorrelation\nPositive spatial autocorrelation means similar values cluster together in space\n\n6.3.1 What it looks like:\n\nHigh values near high values\n\nLow values near low values\n\nSmooth, clustered patterns\n\n\n\n6.3.2 Key idea:\n“Like values attract like values in space”",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#negative-spatial-autocorrelation",
+    "href": "spatial-autocorrelation.html#negative-spatial-autocorrelation",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.4 Negative Spatial Autocorrelation",
+    "text": "6.4 Negative Spatial Autocorrelation\nNegative spatial autocorrelation means nearby values tend to be very different from each other\n\n6.4.1 What it looks like:\n\nHigh values next to low values\n\nCheckerboard or alternating patterns\n\nStrong spatial contrast\n\n\n\n6.4.2 Key idea:\n“Opposites are next to each other in space”",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#no-spatial-autocorrelation",
+    "href": "spatial-autocorrelation.html#no-spatial-autocorrelation",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.5 No Spatial Autocorrelation",
+    "text": "6.5 No Spatial Autocorrelation\nSometimes there is:\n\nno clear spatial pattern\n\nvalues appear randomly distributed\n\nThis means that location does not help explain the value",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#why-this-matters",
+    "href": "spatial-autocorrelation.html#why-this-matters",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.6 Why This Matters",
+    "text": "6.6 Why This Matters\nUnderstanding spatial autocorrelation is important because:\n\nmany statistical methods assume independence\n\nspatial data often violates this assumption\n\nignoring spatial structure can lead to incorrect conclusions",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#morans-i",
+    "href": "spatial-autocorrelation.html#morans-i",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.7 Moran’s I",
+    "text": "6.7 Moran’s I\nA common way to measure spatial autocorrelation is Moran’s I.\nIt tells us whether spatial patterns are clustered, random, or dispersed in one global statistic.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#morans-i-formula",
+    "href": "spatial-autocorrelation.html#morans-i-formula",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.8 Moran’s I Formula",
+    "text": "6.8 Moran’s I Formula\n\nwhere:\n\nn = number of spatial units\n\nxi, xj = value at location i, j\nx bar = mean value\n\nWij = spatial weight between locations i and j (from Spatial Weight Matrix)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#interpreting-morans-i",
+    "href": "spatial-autocorrelation.html#interpreting-morans-i",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.9 Interpreting Moran’s I",
+    "text": "6.9 Interpreting Moran’s I\n\nI &gt; 0 → positive spatial autocorrelation (clustering)\n\nI ≈ 0 → no spatial structure (random pattern)\n\nI &lt; 0 → negative spatial autocorrelation (dispersion)\n\n Example of Moran’s I from PSU Geog560 Lecture by Helen Greatrex. Based on materials available at https://personal.utdallas.edu/~briggs/",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#connection-to-spatial-weights",
+    "href": "spatial-autocorrelation.html#connection-to-spatial-weights",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.10 Connection to Spatial Weights",
+    "text": "6.10 Connection to Spatial Weights\nMoran’s I depends on the spatial weight matrix:\n\nrook neighbors → stricter definition of adjacency\n\nqueen neighbors → broader definition of adjacency\n\nSo changing how we define “neighbors” can change the result.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#why-this-is-important",
+    "href": "spatial-autocorrelation.html#why-this-is-important",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.11 Why This Is Important",
+    "text": "6.11 Why This Is Important\nSpatial autocorrelation tells us that:\n\nspace is structured, not random\n\nnearby observations carry information about each other\n\nspatial relationships must be explicitly accounted for in analysis",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#local-spatial-autocorrelation-lisa",
+    "href": "spatial-autocorrelation.html#local-spatial-autocorrelation-lisa",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.12 Local Spatial Autocorrelation (LISA)",
+    "text": "6.12 Local Spatial Autocorrelation (LISA)\nWhile Moran’s I measures spatial autocorrelation across an entire study area, it does not show where clustering occurs and only provides one global statistic of autocorrelation.\nTo identify local spatial patterns, we use:\nLISA — Local Indicators of Spatial Association\nLISA measures how each location relates to its neighbors.\nIn simple terms, is this location surrounded by similar values, or different values?",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#what-lisa-identifies",
+    "href": "spatial-autocorrelation.html#what-lisa-identifies",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.13 What LISA Identifies",
+    "text": "6.13 What LISA Identifies\nLISA helps detect four main spatial patterns:\n\nHigh–High (HH) → high values surrounded by high values\n\nLow–Low (LL) → low values surrounded by low values\n\nHigh–Low (HL) → high value surrounded by low values\n\nLow–High (LH) → low value surrounded by high values",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#cluster-vs-outlier",
+    "href": "spatial-autocorrelation.html#cluster-vs-outlier",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.14 Cluster vs Outlier",
+    "text": "6.14 Cluster vs Outlier\n\n6.14.1 Spatial Clusters\nThese indicate areas where nearby values are similar:\n\nHigh–High → hotspot / cluster of high values\n\nLow–Low → coldspot / cluster of low values\n\nThese are examples of positive local spatial autocorrelation.\n\n\n\n6.14.2 Spatial Outliers\nThese indicate locations that differ from their neighbors:\n\nHigh–Low → unusually high value in a low-value neighborhood\n\nLow–High → unusually low value in a high-value neighborhood\n\nThese are examples of negative local spatial autocorrelation.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#interpreting-a-lisa-map",
+    "href": "spatial-autocorrelation.html#interpreting-a-lisa-map",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.15 Interpreting a LISA Map",
+    "text": "6.15 Interpreting a LISA Map\nA LISA cluster map often uses colors to show patterns:\n\nHigh–High → hotspot\n\nLow–Low → coldspot\n\nHigh–Low → high outlier\n\nLow–High → low outlier\n\nNot significant → no meaningful local spatial pattern detected\n\nThis helps identify where spatial clustering is strongest.\n Example of LISA Map. Kim, Ayoung & Green, John & Johnson-Gaither, Cassandra & Dobbs, G. Rebecca. (2026). Analyzing heirs’ property prevalence and spillover effects in the U.S. using spatial econometric analysis. Agricultural and Resource Economics Review. 54. 1-21. 10.1017/age.2025.10016 —",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#relationship-to-morans-i",
+    "href": "spatial-autocorrelation.html#relationship-to-morans-i",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.16 Relationship to Moran’s I",
+    "text": "6.16 Relationship to Moran’s I\n\nMoran’s I = global pattern\n\nLISA = local pattern\n\nMoran’s I answers: Is there spatial autocorrelation overall?\nLISA answers: Where is spatial autocorrelation occurring?",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#why-lisa-matters",
+    "href": "spatial-autocorrelation.html#why-lisa-matters",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.17 Why LISA Matters",
+    "text": "6.17 Why LISA Matters\nLISA is useful because it can reveal:\n\nhotspots\n\ncoldspots\n\nspatial boundaries\n\nunusual outliers\n\nneighborhoods that behave differently from surrounding areas",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-autocorrelation.html#summary",
+    "href": "spatial-autocorrelation.html#summary",
+    "title": "6  Spatial Autocorrelation",
+    "section": "6.18 Summary",
+    "text": "6.18 Summary\n\nSpatial autocorrelation measures how values relate across space\n\nPositive autocorrelation = clustering of similar values; Negative autocorrelation = neighboring contrasts\n\nMoran’s I measures global spatial autocorrelation\n\nLISA measures local spatial autocorrelation\nLISA identifies clusters and outliers\n\nLISA helps show where spatial patterns occur",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Spatial Autocorrelation</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-models.html",
+    "href": "spatial-models.html",
+    "title": "7  Spatial Regression Models",
+    "section": "",
+    "text": "7.1 Spatial Regression Models\nTo address spatial autocorrelation when performing regression analyses, there are several models that are used to account for issues where:",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Spatial Regression Models</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-models.html#spatial-regression-models",
+    "href": "spatial-models.html#spatial-regression-models",
+    "title": "7  Spatial Regression Models",
+    "section": "",
+    "text": "coefficient estimates may be biased\n\nstandard errors may be incorrect\n\nsignificance tests may be misleading\n\nimportant spatial processes may be missed",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Spatial Regression Models</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-models.html#why-spatial-autocorrelation-happens",
+    "href": "spatial-models.html#why-spatial-autocorrelation-happens",
+    "title": "7  Spatial Regression Models",
+    "section": "7.2 Why Spatial Autocorrelation Happens",
+    "text": "7.2 Why Spatial Autocorrelation Happens\nWhen regression residuals show spatial autocorrelation, it usually means something spatial is missing from the model But the reason can vary. There are several common types of spatial autocorrelation problems that each require a different modeling approach.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Spatial Regression Models</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-models.html#four-types-of-spatial-autocorrelation-issues",
+    "href": "spatial-models.html#four-types-of-spatial-autocorrelation-issues",
+    "title": "7  Spatial Regression Models",
+    "section": "7.3 Four Types of Spatial Autocorrelation Issues",
+    "text": "7.3 Four Types of Spatial Autocorrelation Issues\nSpatial autocorrelation in regression often comes from one of four sources:\n\nMissing variables (confounding variables)\n\nThe mix of confounding variables is so complex that we can’t identify the issue\nEach object might be impacting the ones next to it\nThe relationship itself between the variables might changes as you move across space\n\n\n\n7.3.1 Missing/Confounding Variables\nSometimes spatial autocorrelation appears because an important explanatory variable is missing. For example:\nSuppose we model housing prices using:\n\nhouse size\n\nnumber of bedrooms\n\nBut we ignore:\n\nschool quality\n\nneighborhood desirability\n\naccess to parks\n\nThe best solution is to add better explanatory variables. This improves the model directly. Sometimes spatial autocorrelation disappears once the missing variable is included.\n\n\n\n7.3.2 Spatial Error Model\nSometimes the missing influences are:\n\nnumerous\n\ncomplex\n\ndifficult to measure\n\nunknown\n\nThis creates spatially autocorrelated error. Essentially, nearby model errors become similar because unmeasured spatial processes are affecting observations.\nA Spatial Error Model (SEM) handles this by modeling spatial structure in the residuals.\nKey idea: the autocorrelation is in the error term, not in the dependent variable itself\n\n\n\n7.3.3 Spatial Lag Model\nSometimes nearby locations directly affect one another. In this case, one observation influences neighboring observations\nExamples:\n\nhousing prices affecting nearby housing prices\n\ndisease transmission\n\nvoting behavior influencing nearby communities\n\nHere, the response variable itself has spatial dependence.\nA Spatial Lag Model (SLM) includes the influence of neighboring values directly in the regression.\nKey idea: nearby outcomes help explain local outcomes\n\n\n\n7.3.4 Geographically Weighted Regression (GWR)\nSometimes the relationship between variables is not constant.\nFor example:\n\nRainfall may affect crop yield strongly in one region, but weakly in another.\nPopulation density may influence housing prices differently in cities versus rural areas.\n\nThis means that regression coefficients may vary across space\nGeographically Weighted Regression (GWR) allows model relationships to change by location.\nInstead of estimating one global coefficient, it estimates local coefficients across space. This reveals spatial variation in relationships.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Spatial Regression Models</span>"
+    ]
+  },
+  {
+    "objectID": "spatial-models.html#choosing-the-right-model",
+    "href": "spatial-models.html#choosing-the-right-model",
+    "title": "7  Spatial Regression Models",
+    "section": "7.4 Choosing the Right Model",
+    "text": "7.4 Choosing the Right Model\nDifferent spatial problems require different solutions:\n\n\n\nProblem\nModel\n\n\n\n\nQuantifiable Missing variable\nAdd explanatory variables\n\n\nSpatially structured residual error\nSpatial Error Model\n\n\nNeighbor influence\nSpatial Lag Model\n\n\nRelationships vary across space\nGeographically Weighted Regression",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Spatial Regression Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html",
+    "href": "Spatial-error.html",
+    "title": "8  Spatial Error Models",
+    "section": "",
+    "text": "8.1 SEM Formula\nThe equation for a Spatial Error Model is:\n\\[\ny = X\\beta + u\n\\]\nwhere the error term is modeled as:\n\\[\nu = \\lambda Wu + \\varepsilon\n\\]\nwhere:",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#sem-formula",
+    "href": "Spatial-error.html#sem-formula",
+    "title": "8  Spatial Error Models",
+    "section": "",
+    "text": "(y) = outcome vector\n\n(X) = regular regression predictors and coefficients\n\n(u) = spatially autocorrelated error term\n\n(lambda) = spatial error coefficient (strength of autocorrelation in errors)\n\n(W) = spatial weights matrix\n\n(Wu) = weighted average of neighboring errors\n\n(epsilon) = random independent error",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#what-this-means",
+    "href": "Spatial-error.html#what-this-means",
+    "title": "8  Spatial Error Models",
+    "section": "8.2 What This Means",
+    "text": "8.2 What This Means\nIn ordinary regression, error is assumed independent.\nIn SEM, error depends partly on neighboring errors.\nIn simple terms, if one location has unexplained positive error, nearby places may also have positive unexplained error.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#step-1-define-neighbors",
+    "href": "Spatial-error.html#step-1-define-neighbors",
+    "title": "8  Spatial Error Models",
+    "section": "8.3 Step 1: Define Neighbors",
+    "text": "8.3 Step 1: Define Neighbors\nSEM begins by defining what counts as a neighbor.\nFor points:\n\ndistance thresholds\n\nFor polygons:\n\nrook adjacency (shared border)\n\nqueen adjacency (shared border or corner)\n\nThis determines spatial relationships in the weights matrix W.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#step-2-create-a-spatial-weights-matrix",
+    "href": "Spatial-error.html#step-2-create-a-spatial-weights-matrix",
+    "title": "8  Spatial Error Models",
+    "section": "8.4 Step 2: Create a Spatial Weights Matrix",
+    "text": "8.4 Step 2: Create a Spatial Weights Matrix\nAfter defining neighbors, we represent those relationships in a spatial weights matrix.\nW tells the model:\n\nwhich observations are spatially connected\nhow strongly they are connected\n\nExample:\nimport geopandas as gpd\nfrom libpysal.weights import KNN\n\ngdf = gpd.read_file(\"your_shapefile.shp\")\n\n# define 4 nearest neighbors\nw = KNN.from_dataframe(gdf, k=4)\n\n# row standardize\nw.transform = \"R\"\n\nprint(w)",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#step-3-fit-an-ols-model-first",
+    "href": "Spatial-error.html#step-3-fit-an-ols-model-first",
+    "title": "8  Spatial Error Models",
+    "section": "8.5 Step 3: Fit an OLS Model First",
+    "text": "8.5 Step 3: Fit an OLS Model First\nSEM is often used after fitting ordinary least squares regression.\nFirst fit a normal regression, then examine residuals.\nIf residuals show spatial autocorrelation (for example using Moran’s I), this suggests SEM may be appropriate.\nExample:\nfrom sklearn.linear_model import LinearRegression\n\nX = df[[\"x1\", \"x2\"]]\ny = df[\"y\"]\n\nmodel = LinearRegression()\nmodel.fit(X, y)\n\ndf[\"predicted\"] = model.predict(X)\ndf[\"residuals\"] = y - df[\"predicted\"]",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#step-4-test-residual-spatial-autocorrelation",
+    "href": "Spatial-error.html#step-4-test-residual-spatial-autocorrelation",
+    "title": "8  Spatial Error Models",
+    "section": "8.6 Step 4: Test Residual Spatial Autocorrelation",
+    "text": "8.6 Step 4: Test Residual Spatial Autocorrelation\nNow test whether residuals are clustered spatially.\nIf nearby residuals are similar, model is missing spatial structure, and SEM may improve model performance. Positive Moran’s I in residuals often indicates this.\nFitting a Spatial Error Model:\nA Spatial Error Model can be fit using PySAL:\nfrom spreg import ML_Error\nimport numpy as np\n\nX = df[[\"x1\", \"x2\"]].values\ny = df[\"y\"].values.reshape((-1,1))\n\nmodel = ML_Error(y, X, w=w)\n\nprint(model.summary)\nThe output estimates:\n\nregression coefficients (β)\nspatial error coefficient (λ)",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#interpreting-λ",
+    "href": "Spatial-error.html#interpreting-λ",
+    "title": "8  Spatial Error Models",
+    "section": "8.7 Interpreting λ",
+    "text": "8.7 Interpreting λ\nλ measures spatial autocorrelation in the residuals.\n\nλ≈0 → little spatial error dependence\nlarge positive λ → strong residual clustering\nnegative λ → neighboring residuals differ strongly\n\nThe larger λ, the stronger the spatial structure in unexplained variation.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-error.html#summary",
+    "href": "Spatial-error.html#summary",
+    "title": "8  Spatial Error Models",
+    "section": "8.8 Summary",
+    "text": "8.8 Summary\n\nSEM models spatial autocorrelation in residuals\nUsed when unexplained variation is spatial\nOften caused by missing or unmeasured variables\nRequires defining neighbors and building a spatial weights matrix\nλ measures strength of spatial error dependence",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Spatial Error Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html",
+    "href": "Spatial-Lag.html",
+    "title": "9  Spatial Lag Models",
+    "section": "",
+    "text": "9.1 SLM Formula\nThe equation for a Spatial Lag Model is:\n\\[\ny = ρWy + Xβ + ε\n\\]\nwhere:",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#slm-formula",
+    "href": "Spatial-Lag.html#slm-formula",
+    "title": "9  Spatial Lag Models",
+    "section": "",
+    "text": "(y) = outcome vector\n(ρ) = spatial autoregression coefficient (how much do neighbors influence you?)\n(W) = spatial weights matric (who is neighbors with who?)\n(Wy) = spatially lagged y (a weighted average of neighbors’ outcomes)\n(Xβ) = regular OLS predictor x coefficients\n(epsilon) = error term",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#step-1-define-neighbors",
+    "href": "Spatial-Lag.html#step-1-define-neighbors",
+    "title": "9  Spatial Lag Models",
+    "section": "9.2 Step 1: Define Neighbors",
+    "text": "9.2 Step 1: Define Neighbors\nSLM begins by defining what counts as a neighbor, similar to SEM.\nFor points:\n\ndistance thresholds\n\nFor polygons:\n\nrook adjacency (shared border)\n\nqueen adjacency (shared border or corner)\n\nThis determines spatial relationships in the weights matrix W.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#step-2-create-a-spatial-weights-matrix",
+    "href": "Spatial-Lag.html#step-2-create-a-spatial-weights-matrix",
+    "title": "9  Spatial Lag Models",
+    "section": "9.3 Step 2: Create a Spatial Weights Matrix",
+    "text": "9.3 Step 2: Create a Spatial Weights Matrix\nAfter defining neighbors, we represent those relationships in a spatial weights matrix.\nW tells the model:\n\nwhich observations are spatially connected\nhow strongly they are connected\n\nExample:\nimport geopandas as gpd\nfrom libpysal.weights import KNN\n\ngdf = gpd.read_file(\"your_shapefile.shp\")\n\n# define 4 nearest neighbors\nw = KNN.from_dataframe(gdf, k=4)\n\n# row standardize\nw.transform = \"R\"\n\nprint(w)",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#step-3-create-the-spatially-lagged-variable-wy",
+    "href": "Spatial-Lag.html#step-3-create-the-spatially-lagged-variable-wy",
+    "title": "9  Spatial Lag Models",
+    "section": "9.4 Step 3: Create the Spatially Lagged Variable (Wy)",
+    "text": "9.4 Step 3: Create the Spatially Lagged Variable (Wy)\nThe key feature of SLM is the spatial lag of the dependent variable.\nWy = weighted average of neighboring y values\nBefore fitting a regression model, it is important to visualize the relationship between variables.\nLet’s create a simple dataset:\nimport matplotlib.pyplot as plt\n\nplt.scatter(df[\"x\"], df[\"y\"])\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"Scatter plot of x vs y\")\nplt.show()\n\n9.4.1 Fitting a Simple Linear Regression Model\nWe can use scikit-learn to fit a regression model.\nfrom sklearn.linear_model import LinearRegression\n\nX = df[\"x\"].values.reshape(-1, 1)\ny = df[\"y\"].values\n\nmodel = LinearRegression()\nmodel.fit(X, y)\n\nintercept = model.intercept_\nslope = model.coef_[0]\n\nprint(\"Intercept (a):\", intercept)\nprint(\"Slope (b):\", slope)\n\n\n9.4.2 Plotting the Regression Line\ny_pred = model.predict(X)\n\nplt.scatter(df[\"x\"], df[\"y\"], label=\"Observed data\")\nplt.plot(df[\"x\"], y_pred, color=\"red\", label=\"Regression line\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.legend()\nplt.show()",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#residuals",
+    "href": "Spatial-Lag.html#residuals",
+    "title": "9  Spatial Lag Models",
+    "section": "9.5 Residuals",
+    "text": "9.5 Residuals\n\\[\nresidual = y_{observed} - y_{predicted}\n\\]\ndf[\"y_pred\"] = y_pred\ndf[\"residuals\"] = df[\"y\"] - df[\"y_pred\"]\n\ndf\n\n9.5.1 Visualizing Residuals\nplt.scatter(df[\"x\"], df[\"residuals\"])\nplt.axhline(0)\nplt.xlabel(\"x\")\nplt.ylabel(\"Residuals\")\nplt.title(\"Residual Plot\")\nplt.show()",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#interpreting-ρ",
+    "href": "Spatial-Lag.html#interpreting-ρ",
+    "title": "9  Spatial Lag Models",
+    "section": "9.6 Interpreting ρ",
+    "text": "9.6 Interpreting ρ\nρ measures how strongly neighboring outcomes influence local outcomes.\n\nρ≈0 → little spatial dependence\npositive ρ → nearby high values increase local values\nlarge positive ρ → strong spillover effects\nnegative ρ → nearby high values lower local values\n\nThe larger ρ magnitude, the stronger neighbor influence.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#key-assumptions-of-slr",
+    "href": "Spatial-Lag.html#key-assumptions-of-slr",
+    "title": "9  Spatial Lag Models",
+    "section": "9.7 Key Assumptions of SLR",
+    "text": "9.7 Key Assumptions of SLR\n\nLinearity\n\nIndependence of errors\n\nConstant variance of errors\nNormally distributed errors",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "Spatial-Lag.html#summary",
+    "href": "Spatial-Lag.html#summary",
+    "title": "9  Spatial Lag Models",
+    "section": "9.8 Summary",
+    "text": "9.8 Summary\n\nSLR models the relationship between one predictor and one response\n\nIt fits a straight line using (y = a + bx)\n\nResiduals help evaluate model performance",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Spatial Lag Models</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html",
+    "href": "GWR.html",
+    "title": "10  Geographically Weighted Regression",
+    "section": "",
+    "text": "10.1 Geographically Weighted Regression\nSimple linear regression assumes the relationship between variables is constant everywhere. But in spatial data, relationships often change across space.\nFor example:\nThis means the relationship itself varies by location.\nA Geographically Weighted Regression (GWR) models this by allowing regression coefficients to change across space.\nIn GWR, every location gets its own local regression equation.\nGWR is useful when:",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#geographically-weighted-regression",
+    "href": "GWR.html#geographically-weighted-regression",
+    "title": "10  Geographically Weighted Regression",
+    "section": "",
+    "text": "income may strongly affect housing prices in cities, but less in rural areas\nrainfall may strongly influence vegetation in one region, but weakly in another\n\ntemperature may affect crop growth differently across climate zones\n\n\n\n\n\n\nrelationships vary across space\n\none global regression does not fit everywhere\n\nregional differences are important\n\nyou want to understand where relationships are stronger or weaker",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#gwr-formula",
+    "href": "GWR.html#gwr-formula",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.2 GWR Formula",
+    "text": "10.2 GWR Formula\nThe equation for Geographically Weighted Regression is:\n\\[\ny_i = \\beta_0(u_i,v_i) + \\sum_k \\beta_k(u_i,v_i)x_{ik} + \\varepsilon_i\n\\]\nwhere:\n\n(yi) = response at location (i)\n\n(xik) = predictor variable(s) at location (i)\n\n(beta(ui,vi)) = local coefficient estimated at coordinates ((ui,vi))\n\n(ui,vi) = spatial location of observation (i)\n\n(epsilon) = random error term",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#step-1-define-a-neighborhood",
+    "href": "GWR.html#step-1-define-a-neighborhood",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.3 Step 1: Define a Neighborhood",
+    "text": "10.3 Step 1: Define a Neighborhood",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#step-2-create-spatial-weights",
+    "href": "GWR.html#step-2-create-spatial-weights",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.4 Step 2: Create Spatial Weights",
+    "text": "10.4 Step 2: Create Spatial Weights",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#step-3-fit-local-regressions",
+    "href": "GWR.html#step-3-fit-local-regressions",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.5 Step 3: Fit Local Regressions",
+    "text": "10.5 Step 3: Fit Local Regressions\nInstead of fitting one regression for the entire dataset, GWR fits one regression at every location.\nEach local model uses:\n\nnearby observations\n\ndistance-based weights\n\nlocal predictor-response relationships\n\nThis produces local coefficients for every point.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#fitting-gwr",
+    "href": "GWR.html#fitting-gwr",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.6 Fitting GWR",
+    "text": "10.6 Fitting GWR\nA GWR model can be fit using Python:\nimport numpy as np\nfrom mgwr.gwr import GWR\nfrom mgwr.sel_bw import Sel_BW\n\ncoords = list(zip(df[\"x_coord\"], df[\"y_coord\"]))\nX = df[[\"x1\", \"x2\"]].values\ny = df[\"y\"].values.reshape((-1,1))\n\n# choose bandwidth\nbw = Sel_BW(coords, y, X).search()\n\n# fit model\ngwr_model = GWR(coords, y, X, bw)\nresults = gwr_model.fit()\n\nprint(results.summary())\nThe output estimates:\n\nlocal coefficients\nlocal intercepts\nlocal R squared values",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#mapping-coefficients",
+    "href": "GWR.html#mapping-coefficients",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.7 Mapping Coefficients",
+    "text": "10.7 Mapping Coefficients\nOne major strength of GWR is that coefficients can be mapped.\nFor example, mapping the coefficient for rainfall may show:\nstrong positive effect in one region weak effect in another negative effect elsewhere\nThis reveals:\nwhere relationships are strongest/weakest",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "GWR.html#strengths-and-limitationss",
+    "href": "GWR.html#strengths-and-limitationss",
+    "title": "10  Geographically Weighted Regression",
+    "section": "10.8 Strengths and Limitationss",
+    "text": "10.8 Strengths and Limitationss\nStrengths\n\ncaptures spatially varying relationships\nreveals local patterns\nproduces mappable coefficients\n\nLimitations\n\nsensitive to bandwidth choice\ncan overfit data",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Geographically Weighted Regression</span>"
+    ]
+  },
+  {
+    "objectID": "Why-is-spatial-special.html#spatial-data",
+    "href": "Why-is-spatial-special.html#spatial-data",
+    "title": "4  Why is Spatial Data Special?",
+    "section": "",
+    "text": "Map of income by US counties",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Why is Spatial Data Special?</span>"
+    ]
+  }
+]

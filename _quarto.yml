@@ -1,0 +1,29 @@
+project:
+  type: book
+
+book:
+  title: "Spatial Regression 101"
+  author: "Elizabeth Tofte"
+  date: "3/3/2026"
+  chapters:
+    - index.qmd
+    - Simple-Linear_regression.qmd
+    - Logistic-Regression.qmd
+    - Why-is-spatial-special.qmd
+    - spatial-weight-matrices.qmd
+    - spatial-autocorrelation.qmd
+    - spatial-models.qmd
+    - Spatial-error.qmd
+    - Spatial-Lag.qmd
+    - GWR.qmd
+    
+format:
+  html:
+    theme: minty
+    code-copy: true
+    code-fold: false
+    number-sections: true
+    code-tools: true   # <-- adds run/edit UI
+
+execute:
+  freeze: auto         # <-- important for reproducibility

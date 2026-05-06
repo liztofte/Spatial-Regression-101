@@ -1,0 +1,14 @@
+---
+title: "Preface"
+---
+
+**Introduction to Spatial Regression**
+
+![Moran's I Example](images/Screenshot 2026-05-05 at 23.50.18.png)
+
+Example of Moran's I from Blas M. Benito University of Alicante (Spain) 2021-09-09 https://blasbenito.github.io/spatialRF_talk/talk.html#1
+
+
+This is a Quarto book.
+
+To learn more about Quarto books visit <https://quarto.org/docs/books>.
